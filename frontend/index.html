@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitch Visualizer — AI Storyboard Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Space+Mono:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Film strip top bar -->
+  <div class="filmstrip-bar top"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬛</span>
+        <span class="logo-text">PITCH<span class="logo-accent">VIZ</span></span>
+      </div>
+      <p class="tagline">Transform your narrative into a cinematic storyboard</p>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Input Panel -->
+    <section class="input-section">
+      <div class="input-card">
+        <div class="card-label">01 — NARRATIVE INPUT</div>
+        <h2 class="card-title">Your Story</h2>
+        <textarea
+          id="narrative-input"
+          placeholder="A lone astronaut drifts through the silent void of space, her helmet visor reflecting distant stars. Suddenly, her radar pulses with an unknown signal from a nearby asteroid. She fires her thrusters and navigates toward it, heart pounding. Inside a crater, she discovers a glowing alien artifact half-buried in dust. She reaches out her gloved hand and touches it—blinding light erupts around her."
+          rows="6"
+        ></textarea>
+
+        <div class="controls-row">
+          <div class="control-group">
+            <label class="control-label">Character Description (optional)</label>
+            <input type="text" id="char-desc" placeholder="e.g. tall woman with red hair, silver spacesuit" />
+          </div>
+          <div class="control-group">
+            <label class="control-label">Visual Style</label>
+            <div class="style-selector" id="style-selector">
+              <button class="style-btn active" data-style="cinematic">🎬 Cinematic</button>
+              <button class="style-btn" data-style="pixar">🎨 Pixar 3D</button>
+              <button class="style-btn" data-style="comic">💥 Comic</button>
+              <button class="style-btn" data-style="cyberpunk">🌆 Cyberpunk</button>
+              <button class="style-btn" data-style="anime">🌸 Anime</button>
+              <button class="style-btn" data-style="watercolor">🖌️ Watercolor</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="generate-btn" id="generate-btn" onclick="generateStoryboard()">
+            <span class="btn-icon">▶</span>
+            <span class="btn-text">Generate Storyboard</span>
+          </button>
+          <div class="char-count"><span id="char-count">0</span> / 1500 chars</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading State -->
+    <section class="loading-section" id="loading-section" style="display:none">
+      <div class="loading-card">
+        <div class="film-reel" id="film-reel">
+          <div class="reel-hole"></div><div class="reel-hole"></div><div class="reel-hole"></div>
+          <div class="reel-hole"></div><div class="reel-hole"></div><div class="reel-hole"></div>
+        </div>
+        <div class="loading-text" id="loading-text">Analyzing narrative...</div>
+        <div class="loading-sub" id="loading-sub">Splitting into scenes</div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- Storyboard Output -->
+    <section class="storyboard-section" id="storyboard-section" style="display:none">
+      <div class="storyboard-header">
+        <div class="card-label">02 — STORYBOARD</div>
+        <div class="storyboard-controls">
+          <button class="ctrl-btn" id="animation-btn" onclick="toggleAnimation()">
+            <span>▶</span> Story Mode
+          </button>
+          <button class="ctrl-btn" onclick="exportPDF()">
+            <span>⬇</span> Export PDF
+          </button>
+          <button class="ctrl-btn" onclick="exportImages()">
+            <span>🖼</span> Save Images
+          </button>
+        </div>
+      </div>
+
+      <!-- Story Mode Viewer -->
+      <div class="story-viewer" id="story-viewer" style="display:none">
+        <button class="story-nav prev" onclick="storyNav(-1)">‹</button>
+        <div class="story-panel-display" id="story-panel-display"></div>
+        <button class="story-nav next" onclick="storyNav(1)">›</button>
+        <div class="story-progress" id="story-progress"></div>
+        <button class="exit-story" onclick="exitStoryMode()">✕ Exit Story Mode</button>
+      </div>
+
+      <!-- Grid View -->
+      <div class="panels-grid" id="panels-grid"></div>
+
+      <!-- Prompt Inspector -->
+      <div class="prompt-inspector" id="prompt-inspector" style="display:none">
+        <div class="inspector-header">
+          <span>🔍 Prompt Inspector</span>
+          <button onclick="closeInspector()">✕</button>
+        </div>
+        <div class="inspector-body">
+          <label>Enhanced Prompt:</label>
+          <textarea id="inspector-prompt" rows="4"></textarea>
+          <div class="inspector-actions">
+            <button class="ctrl-btn" onclick="applyCustomPrompt()">✓ Regenerate with This Prompt</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Film strip bottom bar -->
+  <div class="filmstrip-bar bottom"></div>
+
+  <footer class="site-footer">
+    <span>PITCH VISUALIZER — AI STORYBOARD GENERATOR</span>
+    <span>Powered by Stable Diffusion & Free AI APIs</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
